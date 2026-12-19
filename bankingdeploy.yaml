@@ -26,11 +26,7 @@ spec:
       containers:
 
       - name: banking-app-container
-
-        image: gotham2005/devopsrepo:bootstrap
-
-        imagePullPolicy: IfNotPresent
-
+        image: loksaieta/bankingwebapp
         ports:
         - containerPort: 8082
           protocol: TCP
