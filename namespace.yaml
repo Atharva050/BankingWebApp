@@ -1,3 +1,0 @@
-mkdir -p k8s
-
-vi k8s/namespace.yaml
