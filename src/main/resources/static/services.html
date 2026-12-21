@@ -99,8 +99,56 @@
             </div>
           </div>
         </div>
+
+        <div class="estimator_card">
+          <div class="row align-items-center">
+            <div class="col-lg-7 mb-4 mb-lg-0">
+              <h2 class="services_taital" style="font-size: 28px; margin-bottom: 8px;">Savings &amp; Yield Estimator</h2>
+              <p class="services_text" style="margin-bottom: 24px;">Estimate how your balance grows with Northstar High-Yield Savings at 4.65% APY.</p>
+              <div class="row">
+                <div class="col-sm-6 mb-3">
+                  <label for="calc-initial" class="font-weight-bold small text-uppercase text-muted">Initial Deposit ($)</label>
+                  <input type="number" id="calc-initial" class="mail_text_1 mb-0" value="5000" min="0" step="100" oninput="updateSavingsEstimate()">
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <label for="calc-monthly" class="font-weight-bold small text-uppercase text-muted">Monthly Contribution ($)</label>
+                  <input type="number" id="calc-monthly" class="mail_text_1 mb-0" value="300" min="0" step="50" oninput="updateSavingsEstimate()">
+                </div>
+              </div>
+              <div class="mt-2">
+                <label for="calc-years" class="font-weight-bold small text-uppercase text-muted">Time Horizon: <span id="calc-years-label" class="text-dark">5 Years</span></label>
+                <input type="range" id="calc-years" class="custom-range" min="1" max="20" value="5" oninput="updateSavingsEstimate()">
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="estimator_result">
+                <span class="small font-weight-bold text-uppercase" style="color: var(--blue); letter-spacing: 1px;">Projected Balance</span>
+                <div id="calc-total" class="estimator_amount">$27,540</div>
+                <p id="calc-interest" class="mb-0 small text-muted">Includes $4,540 in estimated interest earned</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+    <script>
+      function updateSavingsEstimate() {
+        var initial = Math.max(0, parseFloat(document.getElementById('calc-initial').value) || 0);
+        var monthly = Math.max(0, parseFloat(document.getElementById('calc-monthly').value) || 0);
+        var years = parseInt(document.getElementById('calc-years').value, 10) || 5;
+        document.getElementById('calc-years-label').textContent = years + (years === 1 ? ' Year' : ' Years');
+        var r = 0.0465 / 12;
+        var n = years * 12;
+        var futureInitial = initial * Math.pow(1 + r, n);
+        var futureMonthly = monthly * ((Math.pow(1 + r, n) - 1) / r);
+        var total = Math.round(futureInitial + futureMonthly);
+        var contributed = Math.round(initial + monthly * n);
+        var interest = Math.max(0, total - contributed);
+        document.getElementById('calc-total').textContent = '$' + total.toLocaleString();
+        document.getElementById('calc-interest').textContent = 'Includes $' + interest.toLocaleString() + ' in estimated interest earned';
+      }
+      document.addEventListener('DOMContentLoaded', updateSavingsEstimate);
+    </script>
     <!--services section end -->
     <!--footer section start -->
     <div class="footer_section layout_padding">
