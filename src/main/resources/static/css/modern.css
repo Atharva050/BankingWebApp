@@ -952,4 +952,26 @@ textarea:focus-visible {
     .map-responsive {
         min-height: 320px;
     }
+
+    .stats_band {
+        padding: 26px 18px;
+        margin-top: 32px;
+    }
+
+    .stats_band_val {
+        font-size: 26px;
+    }
+
+    .estimator_card {
+        padding: 24px 20px;
+        margin-top: 32px;
+    }
+
+    .estimator_amount {
+        font-size: 28px;
+    }
+
+    .info_strip_card {
+        padding: 18px 20px;
+    }
 }
