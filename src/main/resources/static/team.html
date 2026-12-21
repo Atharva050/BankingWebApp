@@ -63,9 +63,15 @@
       <div class="container">
         <h1 class="what_taital">Our team and experts</h1>
         <p class="what_text_1">Experienced specialists committed to clear, personal financial guidance.</p>
+        <div class="ui_pill_group mt-4" role="group" aria-label="Filter team by department">
+          <button type="button" class="ui_pill_btn active" onclick="filterTeam('all', this)">All</button>
+          <button type="button" class="ui_pill_btn" onclick="filterTeam('leadership', this)">Leadership</button>
+          <button type="button" class="ui_pill_btn" onclick="filterTeam('advisory', this)">Advisory</button>
+          <button type="button" class="ui_pill_btn" onclick="filterTeam('digital', this)">Digital</button>
+        </div>
         <div class="team_section_2 layout_padding">
           <div class="row">
-            <div class="col-sm-3">
+            <div class="col-sm-3 team_member_col" data-dept="leadership">
               <div class="team_card">
                 <img src="images/img-7.png" class="image_7" alt="Elena Vance">
                 <p class="readable_text">Elena Vance</p>
@@ -79,7 +85,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-3 team_member_col" data-dept="advisory">
               <div class="team_card">
                 <img src="images/img-8.png" class="image_7" alt="Marcus Chen">
                 <p class="readable_text">Marcus Chen</p>
@@ -93,7 +99,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-3 team_member_col" data-dept="digital">
               <div class="team_card">
                 <img src="images/img-9.png" class="image_7" alt="Priya Nair">
                 <p class="readable_text">Priya Nair</p>
@@ -107,7 +113,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-3 team_member_col" data-dept="leadership">
               <div class="team_card">
                 <img src="images/img-10.png" class="image_7" alt="David Miller">
                 <p class="readable_text">David Miller</p>
@@ -125,6 +131,15 @@
         </div>
       </div>
     </div>
+    <script>
+      function filterTeam(dept, btn) {
+        document.querySelectorAll('.ui_pill_btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.querySelectorAll('.team_member_col').forEach(function (card) {
+          card.style.display = (dept === 'all' || card.getAttribute('data-dept') === dept) ? '' : 'none';
+        });
+      }
+    </script>
     <!--team section end -->
     <!--footer section start -->
     <div class="footer_section layout_padding">
