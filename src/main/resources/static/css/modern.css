@@ -105,6 +105,97 @@ h1, h2, h3, h4, .banner_taital, .services_taital, .what_taital, .accounting_text
     font-weight: 700;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--blue-bright);
+    outline-offset: 2px;
+}
+
+/* Interactive Pill / Filter Controls */
+.ui_pill_group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.ui_pill_btn {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ui_pill_btn:hover {
+    border-color: var(--blue);
+    color: var(--navy);
+}
+
+.ui_pill_btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+}
+
+/* Stats & Estimator Panels */
+.stats_band {
+    background: linear-gradient(135deg, var(--navy) 0%, #0c3b5e 100%);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    margin-top: 48px;
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.stats_band_val {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--mint);
+    line-height: 1.1;
+}
+
+.stats_band_label {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-top: 6px;
+}
+
+.estimator_card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    margin-top: 48px;
+    box-shadow: var(--shadow);
+}
+
+.estimator_result {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 16px;
+    padding: 28px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.estimator_amount {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0;
+}
+
 /* Hero Section */
 .header_left {
     width: 56%;
